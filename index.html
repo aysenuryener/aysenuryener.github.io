@@ -343,6 +343,18 @@ footer{padding:28px 60px;background:var(--espresso);display:flex;justify-content
 /* Hidden class for filter */
 .port-card.hidden{display:none;}
 
+/* HAKKIMDA VİDEO BÖLÜMÜ */
+.hv-section{padding:56px 20px 0;background:var(--ivory);}
+.hv-label{text-align:center;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.hv-label::before,.hv-label::after{content:"";display:block;width:28px;height:1px;background:var(--gold);}
+.hv-wrap{position:relative;max-width:700px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 8px 40px rgba(44,31,20,0.13);background:#000;}
+.hv-wrap video{width:100%;display:block;border-radius:12px;}
+.hv-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.22);cursor:pointer;transition:background .25s;border-radius:12px;}
+.hv-overlay:hover{background:rgba(0,0,0,0.32);}
+.hv-play{width:76px;height:76px;background:rgba(255,255,255,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(0,0,0,0.22);}
+.hv-overlay:hover .hv-play{transform:scale(1.08);box-shadow:0 6px 32px rgba(0,0,0,0.3);}
+.hv-play svg{margin-left:5px;}
+
 /* WEB PROJECTS */
 .web-projects{background:var(--ivory);border-top:1px solid var(--border);}
 .web-proj-cover{width:100%;max-height:480px;object-fit:cover;display:block;}
@@ -427,8 +439,18 @@ footer{padding:28px 60px;background:var(--espresso);display:flex;justify-content
 </div>
 
 <!-- HAKKIMDA VİDEO -->
-<div style="width:100%;line-height:0;overflow:hidden;">
-  <video src="videos/hakkimda-video.mp4" autoplay muted loop playsinline style="width:100%;display:block;"></video>
+<div class="hv-section">
+  <div class="hv-label">Portföyümü Tanıyın</div>
+  <div class="hv-wrap">
+    <video id="hvVideo" src="videos/hakkimda-video.mp4" controls preload="metadata" style="width:100%;display:block;border-radius:12px;"></video>
+    <div class="hv-overlay" id="hvOverlay" onclick="playHvVideo()">
+      <div class="hv-play">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <polygon points="9,5 24,14 9,23" fill="#2C1F14"/>
+        </svg>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- PORTFOLIO -->
@@ -1011,6 +1033,14 @@ footer{padding:28px 60px;background:var(--espresso);display:flex;justify-content
 </footer>
 
 <script>
+function playHvVideo(){
+  var v = document.getElementById('hvVideo');
+  var o = document.getElementById('hvOverlay');
+  o.style.display = 'none';
+  v.muted = false;
+  v.play();
+}
+
 // ── LANGUAGE SYSTEM ──
 let currentLang = 'tr';
 
