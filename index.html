@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="UTF-8">
@@ -1168,9 +1168,9 @@ function openModal(card) {
   function tryDetailImages(done){
     if (!galleryName){ done(); return; }
     const exts = ['jpg','png'];
-    let pending = 5 * exts.length;
+    let pending = 19 * exts.length;
     let found = [];
-    for (let n=2; n<=6; n++){
+    for (let n=2; n<=20; n++){
       exts.forEach(ext => {
         const probe = new Image();
         const url = 'images/' + galleryName + '-' + n + '.' + ext;
