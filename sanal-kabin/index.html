@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanal kabin demosu | AY AI Creative Studio</title>
+<meta name="description" content="Müşterin ürünü satın almadan önce kendi fotoğrafında üstünde görür. Ürün sayfana eklenen sanal kabinin çalışan demosu.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Bende nasıl durur? Sanal kabin demosu">
+<meta property="og:image" content="https://www.aysenuryener.com.tr/sanal-kabin/kapak.jpg">
+<meta property="og:url" content="https://www.aysenuryener.com.tr/sanal-kabin/">
+<link rel="canonical" href="https://www.aysenuryener.com.tr/sanal-kabin/">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="preload" href="font/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <a class="ust-ad" href="./">AY AI Creative Studio</a>
+  <a class="ust-bag" href="#teklif">Mağazama istiyorum</a>
+</header>
+
+<main>
+  <section class="vitrin">
+    <div class="vitrin-yazi">
+      <h1>Bende nasıl durur?</h1>
+      <p>Müşterin ürünü almadan önce kendi fotoğrafında, kendi üstünde görür.</p>
+      <div class="secim" id="secim" role="group" aria-label="Denenecek ürün"></div>
+      <p class="vitrin-ipucu" id="ipucu" aria-live="polite"></p>
+    </div>
+    <div class="vitrin-sahne" id="vitrin-sahne">
+      <button class="aski" id="aski" type="button" >
+        <img id="aski-gorsel" src="foto/elbise-kesik.webp" alt="" draggable="false">
+      </button>
+    </div>
+  </section>
+
+  <section class="urun" aria-labelledby="urun-ad">
+    <div class="urun-ic">
+      <h2>Ürün sayfanda tek düğme</h2>
+      <p class="urun-giris">Müşterin sitenden çıkmaz, uygulama indirmez. Düğme, sepete ekle düğmesinin hemen altında durur.</p>
+      <div class="kart">
+        <div class="galeri">
+          <img id="buyuk" src="urunler/elbise.jpg" alt="Drapeli krep elbise" width="1086" height="1448">
+          <div class="kucukler" id="kucukler"></div>
+        </div>
+        <div class="bilgi">
+          <h3 id="urun-ad">Drapeli krep elbise</h3>
+          <p class="fiyat" id="fiyat">2.450 TL</p>
+          <p id="aciklama"></p>
+          <fieldset class="beden" id="beden"></fieldset>
+          <button class="dugme cizgili" id="sepet" type="button">Sepete ekle</button>
+          <button class="dugme" id="dene" type="button">Üstümde nasıl durur?</button>
+          <p class="not" id="sepet-not" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toplam" aria-labelledby="toplam-baslik">
+    <h2 id="toplam-baslik">Bir fotoğraf, bir ürün, tek sonuç</h2>
+    <ol>
+      <li><img id="t-once" src="foto/musteri.jpg" alt="Müşterinin ayna selfie'si" loading="lazy" width="1024" height="1536"><p>Müşteri fotoğrafını seçer</p></li>
+      <li class="orta"><img id="t-urun" src="urunler/elbise.jpg" alt="Ürün fotoğrafı" loading="lazy" width="1086" height="1448"><p>Ürün fotoğrafın zaten hazır</p></li>
+      <li><img id="t-sonra" src="foto/elbise.jpg" alt="Aynı kişi, aynı yerde ürünle" loading="lazy" width="1024" height="1536"><p>Kendini o ürünle görür</p></li>
+    </ol>
+  </section>
+
+  <section class="teklif" id="teklif">
+    <div class="teklif-ic">
+      <h2>Bu kabini senin mağazana kurayım</h2>
+      <p>Düğme ve pencere markanın renklerine, yazı stiline ve ürünlerine göre hazırlanır. Giyim, tesettür, çanta, ayakkabı ve takı için uyarlanır.</p>
+      <p>Kendi siten olması yeterli. Müşterinin fotoğrafı sitede saklanmaz.</p>
+      <div class="teklif-baglar">
+        <a class="dugme acik" id="wa" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+        <a class="bag" id="ig" target="_blank" rel="noopener">Instagram'da gör</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <p>Bu sayfa bir tanıtım demosudur, ürünler satılık değildir. Fotoğraflar yapay zekâ ile üretildi, görünen kişi gerçek değildir.</p>
+  <p><a href="aydinlatma.html">Fotoğraf ve gizlilik bilgilendirmesi</a></p>
+</footer>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>
