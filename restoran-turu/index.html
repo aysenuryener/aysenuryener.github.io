@@ -81,7 +81,7 @@ function doku(k){if(tk[k])return tk[k].p;const e=tk[k]={};return e.p=yukle(`p/${
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);e.t=t;sira.push(k);
  for(let n=sira.length;n-->0&&sira.length>5;){const z=sira.shift();if(tk[z].t==A||tk[z].t==B||z==k){sira.push(z);continue}gl.deleteTexture(tk[z].t);delete tk[z]}return t})}
 const egim=v=>{const d=innerWidth<innerHeight;return v=='giris'?(d?-.13:-.12):d?-.27:-.2},alt=()=>innerWidth<900?$('alt').offsetHeight+6:150;
-async function git(v){const n=++pson,q=G.find(g=>g.v==v),ilk=!B;bak=v;gez=ilk&&!sakin;if(v!='giris')D.masa=v;$('pyk').hidden=!!tk[v]?.t;
+async function git(v){if(!gl){/* 360 desteklemeyen tarayıcı: düz fotoğraf */bak=v;if(v!='giris')D.masa=v;$('pyk').hidden=true;pc.style.background=`url(p/${v}-g.jpg) center/cover`;yazi();return}const n=++pson,q=G.find(g=>g.v==v),ilk=!B;bak=v;gez=ilk&&!sakin;if(v!='giris')D.masa=v;$('pyk').hidden=!!tk[v]?.t;
  const[t]=await Promise.all([doku(v),q&&!ilk?yuru(q):0]);if(n!=pson)return;$('pyk').hidden=!!t;if(!t){$('pyk').textContent='Görüntü açılamadı, yeniden deneyin';return}
  const y0=PANO.yon[v]*R;A=B||t;B=t;mix=ilk||sakin?1:0;ph=[0,0];fh=innerWidth<innerHeight?1.62:1.2;
  if(ilk||sakin){yaw=y0-(sakin?0:.55);pit=egim(v);fov=fh}else{fov=fh*1.18;const d=mod(y0-yaw+Math.PI,2*Math.PI)-Math.PI;an={t:performance.now()+260,s:1500,y:yaw,p:pit,Y:yaw+d,P:egim(v)}}
@@ -121,7 +121,7 @@ $('mp').onclick=plan;$('pb').onclick=proje;$('ay').onclick=form;
 const hareket=e=>{if(e.target==$('dl'))return kapat();const b=e.target.closest('button,g[data-m]');if(!b)return;const d=b.dataset;if(d.m){D.masa=d.m;plan()}else if(d.g){D.gun=+d.g;form()}else if(d.s){D.saat=d.s;form()}else if(d.c){D.kisi+=+d.c;form()}else if(d.is)({kapat,tamam,otur(){kapat();D.masa!=bak&&git(D.masa)},form(){if(D.masa!=bak)git(D.masa);$('dl').scrollTop=0;form()}})[d.is]()};
 $('dl').addEventListener('click',hareket);$('dl').addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('g[data-m]')){e.preventDefault();hareket(e)}});
 
-const basla=d=>{if(d?.D)Object.assign(D,d.D);if(!gl){$('pyk').textContent='Bu tarayıcı 360° görüntüyü açamıyor';return}const h=d?.bak||location.hash.slice(1);bak='giris';pciz();git(MASA[h]?h:'giris')};
+const basla=d=>{if(d?.D)Object.assign(D,d.D);const h=d?.bak||location.hash.slice(1);bak='giris';gl&&pciz();git(MASA[h]?h:'giris')};
 window.claude?.hot?.snapshot?.(()=>({D,bak}));window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data);
 }
 </script>
